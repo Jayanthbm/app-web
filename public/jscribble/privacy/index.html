@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - JScribble</title>
+    <meta name="description" content="Privacy policy for JScribble, a handwritten watch face for Wear OS. It collects no data and works fully offline.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0F172A;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary: #8B5CF6;
+            --primary-glow: rgba(139, 92, 246, 0.3);
+            --accent: #F7D477;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px 20px;
+            background-image: 
+                radial-gradient(circle at 15% 15%, var(--primary-glow) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(247, 212, 119, 0.12) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #8B5CF6, #F7D477);
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .last-updated {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 28px 0 12px 0;
+        }
+
+        p, li {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px;
+                border-radius: 16px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="logo-badge">JScribble</span>
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Effective Date: December 13, 2026</p>
+        </header>
+
+        <div class="highlight-box">
+            <p><strong>Privacy Promise:</strong> JScribble is a watch face that works entirely offline on your watch. It collects no personal data, contains no ads or analytics, requires no account, and transmits nothing off your device.</p>
+        </div>
+
+        <h2>1. Overview</h2>
+        <p>JScribble ("we", "our", or "us") is a handwritten digital watch face application for Wear OS, published on Google Play. This Privacy Policy explains how JScribble handles information when you use it on your smartwatch.</p>
+        <p>JScribble is a single-purpose watch face. It displays the time, your daily step count, your watch battery percentage, and the current date. It has no companion phone app, no user account, and no server component.</p>
+
+        <h2>2. Data Collection and Usage</h2>
+        <p>JScribble does <strong>not</strong> collect, store, or transmit any personal information. The information below is supplied by Wear OS and used only to draw the watch face on your device:</p>
+        <ul>
+            <li><strong>Time and Date:</strong> Provided by the system clock and displayed as the time and date.</li>
+            <li><strong>Daily Step Count:</strong> Supplied by Wear OS and used only to display the day's running total. JScribble does not independently measure activity, does not maintain a fitness history, and does not integrate with Health Connect.</li>
+            <li><strong>Battery Percentage:</strong> Provided by the system and displayed as a number.</li>
+        </ul>
+        <p>These readings are processed entirely on your watch. JScribble does not send them to us or to any third party, does not store them in a database, and does not use them for advertising, analytics, or profiling.</p>
+
+        <h2>3. Third-Party Services &amp; Advertising</h2>
+        <p>JScribble does not integrate any advertising, analytics, crash-reporting, or tracking SDK. The app does not request the network permission and does not include third-party code.</p>
+        <ul>
+            <li><strong>Google Play:</strong> Handles the purchase and download of JScribble and operates under Google's own privacy policy. We do not receive your payment details.</li>
+            <li><strong>Google Play Pre-launch Report:</strong> If Google tests a build before release, that testing is conducted by Google under Google's policies.</li>
+        </ul>
+
+        <h2>4. Data Security &amp; Storage</h2>
+        <p>JScribble does not store any data beyond the watch face files installed on your device. Because no data leaves your watch, it is protected by Android's application sandboxing and your device's own security measures. There is no JScribble database or backup to secure.</p>
+
+        <h2>5. Your Rights &amp; Choices</h2>
+        <ul>
+            <li><strong>Removing JScribble:</strong> Uninstalling the app, or switching to a different watch face, immediately stops JScribble from displaying these readings. There is no stored copy to delete.</li>
+            <li><strong>Step Records:</strong> To manage the underlying activity data on your watch, use your watch or fitness provider's settings.</li>
+            <li><strong>Support Correspondence:</strong> If you email us, we use your email address and message only to reply. We keep support correspondence only as long as needed to resolve your request or meet legal obligations. You may ask us to delete it at any time.</li>
+        </ul>
+
+        <h2>6. Children's Privacy</h2>
+        <p>JScribble collects no personal information from anyone, including children. The app displays only on-device system readings and is not directed at children.</p>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>If this policy changes, we will update the effective date above and publish the revised policy at this URL. Material changes will be reflected in the Google Play listing.</p>
+
+        <h2>8. Contact Us</h2>
+        <p>If you have any questions or feedback regarding this Privacy Policy, please contact us at:</p>
+        <p>Email: <a href="mailto:jayanthbharadwaj.m@gmail.com">jayanthbharadwaj.m@gmail.com</a></p>
+
+        <footer>
+            <p>&copy; 2026 JScribble. All rights reserved. | <a href="../">Overview</a> | <a href="./">Privacy Policy</a></p>
+        </footer>
+
+    </div>
+</body>
+</html>
