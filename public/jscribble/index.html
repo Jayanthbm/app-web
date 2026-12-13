@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JScribble - Handwritten Crayon Watch Face for Wear OS</title>
+    <meta name="description" content="JScribble is a handwritten watch face for Wear OS with pastel crayon digits, daily steps, battery and date. Fully offline, no ads, no accounts, no tracking.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0E0D17;
+            --card-bg: rgba(26, 24, 44, 0.8);
+            --card-inner: rgba(16, 15, 28, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary: #F7D477;
+            --primary-glow: rgba(247, 212, 119, 0.22);
+            --green: #9EDB9C;
+            --blue: #92C9F5;
+            --pink: #F3A0B8;
+            --text-primary: #FFFAF1;
+            --text-secondary: #A8A4B8;
+            --font-hand: 'Chalkboard SE', 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', cursive;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px 20px;
+            background-image:
+                radial-gradient(circle at 12% 12%, var(--primary-glow) 0%, transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(146, 201, 245, 0.16) 0%, transparent 45%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 52px 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero { text-align: center; margin-bottom: 48px; }
+
+        .hero-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 24px;
+            margin: 0 auto 18px auto;
+            display: block;
+            box-shadow: 0 12px 30px rgba(247, 212, 119, 0.22);
+            border: 1px solid rgba(247, 212, 119, 0.35);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #F7D477, #F3A0B8);
+            color: #1A1820;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 46px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            background: linear-gradient(135deg, #FFFFFF 40%, #F7D477);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+        }
+
+        p.subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto 28px auto;
+        }
+
+        .privacy-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6EE7B7;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            margin-bottom: 28px;
+        }
+
+        .nav-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 11px 22px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #F7D477, #F3A0B8);
+            border-color: transparent;
+            color: #1A1820;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .section-title { font-size: 24px; font-weight: 700; margin: 44px 0 8px 0; text-align: center; }
+        .section-sub { color: var(--text-secondary); font-size: 15px; text-align: center; margin-bottom: 26px; }
+
+        .screenshots-row {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            padding: 8px 4px 16px 4px;
+        }
+
+        .shot-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .shot-card img.watch {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 12px auto;
+            border: 3px solid rgba(247, 212, 119, 0.3);
+        }
+
+        .shot-caption { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover { transform: translateY(-3px); border-color: rgba(247, 212, 119, 0.45); }
+
+        .feature-icon { font-size: 26px; margin-bottom: 10px; display: inline-block; }
+        .feature-title { font-size: 16.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+        .feature-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(247, 212, 119, 0.16);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 28px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .compat-box {
+            background: rgba(247, 212, 119, 0.08);
+            border: 1px solid rgba(247, 212, 119, 0.25);
+            border-radius: 18px;
+            padding: 22px 24px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .compat-box p { color: var(--text-secondary); font-size: 14.5px; margin: 0; }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer a { color: var(--primary); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 34px; }
+            p.subtitle { font-size: 15px; }
+            .nav-btn { width: 100%; justify-content: center; }
+            .shot-card img.watch { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <img src="../images/jscribble_icon_512.png" alt="JScribble App Icon" class="hero-icon">
+            <span class="hero-badge">Wear OS 5+ · Watch Face</span>
+            <h1>JScribble</h1>
+            <p class="subtitle">
+                A little crayon colour on your wrist. Hand-drawn digits in four pastel shades, with your daily steps, battery and the date. One glance, easy to read against black — and nothing to configure.
+            </p>
+            <div class="privacy-pill">🔒 Works Fully Offline · No Ads · No Accounts · No Data Collection</div>
+            <div class="nav-links">
+                <a href="#features" class="nav-btn primary">✨ Explore Features</a>
+                <a href="./privacy/" class="nav-btn">🔒 Privacy Policy</a>
+                <a href="./terms/" class="nav-btn">📄 Terms of Service</a>
+                <a href="./support/" class="nav-btn">💬 Help &amp; Support</a>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="screenshots">Made for Your Wrist</h2>
+        <p class="section-sub">Bold hours in yellow and green, angular minutes in blue and pink, with readings above and the date below.</p>
+        <div class="screenshots-row">
+            <div class="shot-card">
+                <img src="../images/jscribble_watch_0828.png" alt="JScribble watch face showing 08:28 with steps, battery and date" class="watch">
+                <div class="shot-caption">08:28</div>
+            </div>
+            <div class="shot-card">
+                <img src="../images/jscribble_watch_0827.png" alt="JScribble watch face showing 08:27 with steps, battery and date" class="watch">
+                <div class="shot-caption">08:27</div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="features">What JScribble Shows</h2>
+        <p class="section-sub">A fixed layout with no settings menus — everything appears the moment you raise your wrist.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🖍️</div>
+                <div class="feature-title">Hand-Drawn Crayon Digits</div>
+                <div class="feature-desc">Every hour and minute digit has its own tilted angle and colour, so the time looks sketched onto the screen rather than typeset. Yellow and green carry the hours, blue and pink carry the minutes.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👟</div>
+                <div class="feature-title">Daily Step Count</div>
+                <div class="feature-desc">See how far you have walked today, shown at the top of the face. The total is supplied by Wear OS and read only to draw the number.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔋</div>
+                <div class="feature-title">Battery Percentage</div>
+                <div class="feature-desc">A glanceable battery reading sits beside the step count, so you always know how much charge is left before you head out.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">Month and Day</div>
+                <div class="feature-desc">The date is written out in the matching handwritten style — "DEC 13" — just below the clock.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌙</div>
+                <div class="feature-title">Always-On Display</div>
+                <div class="feature-desc">When always-on display kicks in, JScribble switches to a simpler grey crayon clock and date. The dimmed layout stays sparse and monochrome to reduce burn-in and save power.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Light and Efficient</div>
+                <div class="feature-desc">Built with the Watch Face Format, so there is no background service, no companion phone app and no battery-hungry animation. The face updates once a minute.</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Getting Started</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="feature-title">Install on Your Watch</div>
+                <div class="feature-desc">Buy JScribble on Google Play and install it directly to your Wear OS 5 or later watch.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="feature-title">Open the Face Picker</div>
+                <div class="feature-desc">Touch and hold your current watch face to open the watch face picker. On some watches, tap "Add watch face" first.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="feature-title">Select JScribble</div>
+                <div class="feature-desc">Pick JScribble from the list. That's it — no setup screen, no permissions to grant, nothing to configure.</div>
+            </div>
+        </div>
+
+        <div class="compat-box">
+            <p><strong>Compatibility:</strong> Requires a compatible watch running <strong>Wear OS 5 or later</strong>. Step availability depends on your watch and its settings. JScribble displays the step count for general information only.</p>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 JScribble. All rights reserved. | <a href="../">All Apps</a> | <a href="./privacy/">Privacy Policy</a> | <a href="./terms/">Terms of Service</a> | <a href="./support/">Support</a></p>
+        </footer>
+    </div>
+</body>
+</html>

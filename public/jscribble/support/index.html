@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - JScribble</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0E0D17;
+            --card-bg: rgba(26, 24, 44, 0.8);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary: #F7D477;
+            --primary-glow: rgba(247, 212, 119, 0.22);
+            --text-primary: #FFFAF1;
+            --text-secondary: #A8A4B8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.65;
+            padding: 40px 20px;
+            background-image:
+                radial-gradient(circle at 15% 15%, var(--primary-glow) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(146, 201, 245, 0.16) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #F7D477, #F3A0B8);
+            color: #1A1820;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        h1 { font-size: 32px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+        }
+
+        .faq-question { font-weight: 700; font-size: 15.5px; color: var(--text-primary); margin-bottom: 8px; }
+        .faq-answer { font-size: 14.5px; color: var(--text-secondary); margin: 0; }
+        .faq-answer strong { color: var(--text-primary); }
+
+        .contact-card {
+            background: rgba(247, 212, 119, 0.09);
+            border: 1px solid rgba(247, 212, 119, 0.28);
+            border-radius: 18px;
+            padding: 26px;
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .contact-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+
+        .contact-btn {
+            display: inline-block;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #F7D477, #F3A0B8);
+            color: #1A1820;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .contact-btn:hover { transform: translateY(-2px); }
+
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        footer a { color: var(--primary); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .container { padding: 26px 20px; border-radius: 18px; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="logo-badge">JScribble</span>
+            <h1>Help &amp; Support Center</h1>
+            <p style="color: var(--text-secondary);">Frequently Asked Questions, Setup Guides &amp; Direct Support</p>
+        </header>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: How do I set JScribble as my watch face?</div>
+            <div class="faq-answer">On your watch, <strong>touch and hold the current watch face</strong> to open the watch face picker, then scroll and select <strong>JScribble</strong>. On some watches you need to tap <strong>"Add watch face"</strong> first. Once selected it applies immediately — there is no setup screen and no permissions to grant.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: JScribble isn't showing up in the watch face picker. What should I check?</div>
+            <div class="faq-answer">Confirm the app is actually installed on the <strong>watch</strong> rather than only the phone. Open <strong>Play Store on the watch → Your apps</strong> and check that JScribble appears there. Also confirm your watch runs <strong>Wear OS 5 or later</strong> — JScribble will not appear on older Wear OS versions. If you previously sideloaded a copy, remove it first so the Play version can install cleanly.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: The step count is missing or showing zero.</div>
+            <div class="faq-answer">The step count comes from your watch's own system services — JScribble only displays what Wear OS provides. Check that <strong>step tracking is enabled</strong> on your watch and that activity tracking is not paused. On a fresh install, or early in the morning, the daily total may legitimately be zero. Third-party watches without a step sensor will not show a count at all.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: Why does the watch face look different when the screen dims?</div>
+            <div class="faq-answer">That is the <strong>always-on display (AOD)</strong>. When your watch dims, JScribble switches to a simpler grey crayon clock and date, and hides the step and battery readings. The dimmed layout stays monochrome and sparse to reduce burn-in and save power. If you never see it, check that always-on display is enabled in your watch's display settings.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: Can I change the colours or move things around?</div>
+            <div class="faq-answer">Not currently. JScribble uses a <strong>fixed handwritten layout</strong> — the four pastel colours and the tilted digits are part of the design, so there are no colours, complications or layout options to configure. This also means there is nothing to set up and no settings that can break.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: Does JScribble collect any of my data?</div>
+            <div class="faq-answer">No. JScribble works entirely offline on your watch. It has no network access, no ads, no analytics, and no account. Your time, steps, battery and date are used only to draw the face and are never sent anywhere. See the <a href="../privacy/">Privacy Policy</a> for details.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: How do refunds work?</div>
+            <div class="faq-answer">JScribble is sold through Google Play, so refunds follow <strong>Google Play's refund policy</strong>. Request a refund through the Play Store's order history, or use Google's refund request form within the eligible window. We are not able to issue refunds directly.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Q: Will JScribble work on watches with a non-English system language?</div>
+            <div class="faq-answer">The time, date and battery readings are numeric and display regardless of system language. The <strong>month name</strong> is drawn with a hand-lettered Latin alphabet, so it always appears in English-style letters even when your watch is set to another language.</div>
+        </div>
+
+        <div class="contact-card">
+            <h3>Still need help?</h3>
+            <p style="color: var(--text-secondary); margin-top: 6px;">Have a bug report, a support question, or a suggestion for a future version? Reach out directly.</p>
+            <a href="mailto:jayanthbharadwaj.m@gmail.com?subject=JScribble%20Support" class="contact-btn">Contact Support</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 JScribble. All rights reserved. | <a href="../">Overview</a> | <a href="../privacy/">Privacy Policy</a> | <a href="../terms/">Terms of Service</a> | <a href="./">Support</a></p>
+        </footer>
+    </div>
+</body>
+</html>
