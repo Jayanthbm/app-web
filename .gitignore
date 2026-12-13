@@ -1,0 +1,11 @@
+# Wrangler local scratch state (transient build/deploy artifacts)
+.wrangler/tmp/
+
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
