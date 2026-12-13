@@ -1,5 +1,5 @@
-# Wrangler local scratch state (transient build/deploy artifacts)
-.wrangler/tmp/
+# Wrangler local state (contains Cloudflare account ID; regenerated on deploy)
+.wrangler/
 
 # macOS
 .DS_Store
